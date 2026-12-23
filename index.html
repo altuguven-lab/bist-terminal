@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIST Terminali</title>
+<meta name="claude:search" content="Borsa İstanbul için tek sayfalık piyasa ekranı. Endeks, 32 hisselik ısı haritası, kur, faiz, gölge portföyler, aday hisseler, alarmlar, analist hedefleri ve takvim. Koyu lacivert zemin, yeşil ve pembe hücreler. Market dashboard, stock heatmap, finance terminal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--pl:#0f3154;--ink:#fff;--mut:#a9c3da;--sky:#8fd3ff;--up:#3ecf9b;--dn:#ff6b8f;--ln:#24486b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+section,header,footer{padding-inline:max(4vw,16px)}section{padding-block:clamp(24px,3.5vw,44px)}
+.w{max-width:1240px;margin:auto}h1{font-size:20px;font-weight:700;margin:0}h2{font-size:26px;font-weight:400;line-height:1.15;margin:0 0 4px}
+small,.m{color:var(--mut);font-size:14px}.up{color:var(--up)}.dn{color:var(--dn)}a{color:var(--sky)}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:9px 8px 9px 0;border-top:1px solid var(--ln);text-align:left;vertical-align:top}th{border:0;color:var(--mut);font-weight:400;font-size:14px}.r{text-align:right}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-block:14px}header .w{display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap}
+#durum{flex:1 1 220px;font-size:14px;color:var(--mut)}
+button{min-height:44px;padding:0 18px;border:1px solid var(--sky);background:none;color:var(--sky);font:600 15px inherit;font-family:inherit;border-radius:6px;cursor:pointer}button:hover{background:var(--pl)}
+</style>
+<header><div class="w"><h1>BIST Terminali</h1><div id="durum" role="status">Veri okunuyor…</div><button id="yenile" type="button">Yenile</button></div></header>
+<style>
+#bas{padding-top:6px}#ust{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:flex-end;margin-bottom:16px}
+#xu{font-size:clamp(46px,9vw,84px);font-weight:300;line-height:1;letter-spacing:-.02em}#xud{font-size:24px;font-weight:600}
+#alt{display:flex;gap:6px 24px;flex-wrap:wrap;font-size:16px}
+#isi{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+#isi div{padding:12px 4px;text-align:center;border-radius:3px;line-height:1.25}#isi b{display:block;font-size:15px}#isi span{font-size:14px}
+@media(max-width:700px){#isi{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>
+<section id="bas"><div class="w">
+<div id="ust"><div><div class="m">BIST 100</div><div id="xu">–</div></div><div><div id="xud"></div><div id="alt"></div></div></div>
+<div id="isi"></div><p class="m" id="isin" style="margin:10px 0 0"></p>
+</div></section>
+<style>
+#pz{background:var(--pl)}#pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:18px 20px;margin-top:16px}
+#pg b{display:block;font-size:24px;font-weight:400;line-height:1.2}
+</style>
+<section id="pz"><div class="w"><h2>Kur, faiz ve küresel</h2><small id="pzn"></small><div id="pg"></div></div></section>
+<style>.iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px}@media(max-width:820px){.iki{grid-template-columns:minmax(0,1fr)}}.big{font-size:34px;font-weight:300;line-height:1.15;margin:12px 0 2px}</style>
+<section><div class="w iki">
+<div><h2>MP1 model portföy</h2><small>Sanal para, kanıt yok</small><div id="mp"></div></div>
+<div><h2>Gölge defter: KURAL</h2><small>Sanal para, kanıt yok</small><div id="gd"></div></div>
+</div></section>
+<section style="background:var(--pl)"><div class="w iki">
+<div><h2>Aday hisseler</h2><small id="adn"></small><div id="ad"></div></div>
+<div><h2>Alarmlar</h2><small id="aln"></small><div id="al"></div></div>
+</div></section>
+<section><div class="w iki">
+<div><h2>Analist hedef değişiklikleri</h2><small id="ann"></small><div id="an"></div></div>
+<div><h2>Takvim</h2><small id="tkn"></small><div id="tk"></div></div>
+</div></section>
+<footer style="padding-block:24px 40px;border-top:1px solid var(--ln)"><div class="w m">Kaynaklar: Yahoo Finance (birkaç dakika gecikmeli), TradingView alarmları, TCMB, TÜİK, hedeffiyat.com.tr; hepsi bist-veri deposundan. Anlık fiyat değildir. Gözlem amaçlıdır, yatırım tavsiyesi değildir.</div></footer>
+<script id="gomulu" type="application/json">{}</script>
+<script>
+{
+const KOK="https://raw.githubusercontent.com/altuguven-lab/bist-veri/main/data/";
+const DOSYA={end:"endeks_intraday.json",fiy:"bist_quotes.json",tah:"piyasa_gunluk.json",ppk:"tcmb_ppk.json",akm:"makro_akim_reel.json",mp:"model_portfoy/takip.json",gd:"golge_defter/kural/durum.json",anl:"alarm_anlik.json",alr:"tv_alerts_latest.json",ana:"arastirma_akisi.json",mtk:"makro_takvim.json",tui:"tuik_takvim.json"};
+const $=i=>document.getElementById(i),e=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const n=(x,b=2)=>x==null||!isFinite(x)?"–":Number(x).toLocaleString("tr-TR",{minimumFractionDigits:b,maximumFractionDigits:b});
+const yz=(x,b=2)=>x==null||!isFinite(x)?"–":(x<0?"−":"+")+"%"+n(Math.abs(x),b),rk=x=>x>0?"up":x<0?"dn":"";
+const zt=(d,o)=>new Intl.DateTimeFormat("tr-TR",{timeZone:"Europe/Istanbul",...o}).format(d);
+const sa=d=>zt(d,{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}),tarih=s=>new Date(String(s).trim().replace(" ","T"));
+const gunTR=d=>new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Istanbul"}).format(d),gk=g=>g.slice(8,10)+"."+g.slice(5,7);
+const utc=s=>new Date(/Z$|[+-]\d\d:?\d\d$/.test(s)?s:s+"Z");
+let V={};try{V=JSON.parse($("gomulu").textContent)}catch(_){V={}}
+let canli=false,hatali=[];
+const coz=t=>JSON.parse(t.replace(/([:,\[]\s*)-?(?:NaN|Infinity)(?=\s*[,\]}])/g,"$1null"));   // Python NaN yazabiliyor
+
+const onceki=g=>{const b=String(g.bar_zamani).slice(0,10),k=Object.keys(g.gun_sonlari||{}).filter(x=>x<b).sort();return k.length?[k.at(-1),g.gun_sonlari[k.at(-1)]]:null};
+const deg=g=>{const o=g&&onceki(g);return o?(g.son/o[1]-1)*100:null};
+const guv=(ad,f)=>{try{f()}catch(x){const y=$(ad);if(y&&!y.innerHTML)y.innerHTML='<p class="m">Bu bölümün verisi okunamadı.</p>'}};
+
+async function gz(yol,q){const r=await fetch(KOK+yol+q);if(!r.ok)throw 0;return coz(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).text())}
+async function cek(){
+  $("yenile").disabled=true;$("durum").textContent="Yenileniyor…";
+  const q="?t="+Math.floor(Date.now()/3e5);hatali=[];let iyi=0;
+  await Promise.all(Object.entries(DOSYA).map(async([k,y])=>{try{const r=await fetch(KOK+y+q);if(!r.ok)throw 0;V[k]=coz(await r.text());iyi++}catch(_){if(k!=="mp")hatali.push(k)}}));
+  if(iyi){canli=true;
+    try{const o=onceki(V.end.gostergeler.XU100);if(o&&V.kap?.tarih!==o[0]){const[a,b,c]=o[0].split("-");V.kap=await gz(`arsiv/gunluk/${a}/${b}/${c}.json.gz`,q)}}catch(_){hatali.push("kap")}
+  }
+  $("yenile").disabled=false;ciz();
+}
+function ciz(){
+  const G=V.end?.gostergeler||{},x=G.XU100;
+  const td=V.end&&utc(V.end.guncelleme_zamani_utc),yas=td?Math.round((Date.now()-td)/6e4):null;
+  $("durum").textContent=(canli?"Depodan canlı":"Kayıtlı görüntü, kendiliğinden yenilenmez")+(td?" · fiyat okuması "+sa(td)+(canli&&yas>45?" ("+(yas>120?Math.round(yas/60)+" saat":yas+" dk")+" önce)":""):"")+(canli&&hatali.length?" · "+hatali.length+" bölüm okunamadı":"");
+  guv("alt",()=>{const d=deg(x);$("xu").textContent=n(x.son,0);$("xud").innerHTML=`<span class="${rk(d)}">${yz(d)}</span>`;
+    $("alt").innerHTML=[["XU030","BIST 30"],["XBANK","Banka"],["XUSIN","Sanayi"],["XHOLD","Holding"]].filter(a=>G[a[0]]).map(([k,a])=>`<span>${a} <span class="${rk(deg(G[k]))}">${yz(deg(G[k]))}</span></span>`).join("")});
+  guv("isi",()=>{const K=V.kap?.veri||{},L=V.fiy.veriler.map(v=>({k:v.sembol,s:v.son_fiyat,d:K[v.sembol]?(v.son_fiyat/K[v.sembol][3]-1)*100:null})).sort((a,b)=>(b.d??-99)-(a.d??-99));
+    $("isi").innerHTML=L.map(h=>{const p=Math.min(1,Math.abs(h.d||0)/4),c=h.d>=0?`rgba(22,140,100,${.25+.75*p})`:`rgba(190,40,85,${.25+.75*p})`;return `<div style="background:${h.d==null?"var(--pl)":c}"><b>${e(h.k)}</b><span>${yz(h.d,1)}</span></div>`}).join("");
+    const a=L.filter(h=>h.d>0).length,b=L.filter(h=>h.d<0).length;
+    $("isin").textContent=`Takip setindeki ${L.length} hissenin ${a} tanesi yükseliyor, ${b} tanesi düşüyor. Değişim ${V.kap?.tarih?gk(V.kap.tarih)+" kapanışına":"önceki kapanışa"} göre; en canlı renk %4 ve üzeri.`});
+  guv("pg",()=>{const h=[],ek=(a,b,c)=>h.push(`<div><span class="m">${a}</span><b>${b}</b><small>${c}</small></div>`);
+    for(const[k,a,b]of[["USDTRY","Dolar/TL",2],["EURTRY","Euro/TL",2],["BRENT","Brent ($)",2],["ONS_ALTIN","Ons altın ($)",0],["DOLAR_ENDEKSI","Dolar endeksi",1],["SP500_VADELI","S&P 500 vadeli",0],["VIX","VIX",1]])if(G[k])ek(a,n(G[k].son,b),`<span class="${rk(deg(G[k]))}">${yz(deg(G[k]))}</span> · ${sa(tarih(G[k].bar_zamani))}`);
+    if(G.ABD_10Y)ek("ABD 10 yıllık",yz(G.ABD_10Y.son).slice(1),sa(tarih(G.ABD_10Y.bar_zamani)));
+    for(const[k,a]of[["TR02Y","TL tahvil 2 yıl"],["TR10Y","TL tahvil 10 yıl"]]){const s=Object.entries(V.tah?.seriler?.[k]||{}).sort();if(s.length){const[g,v]=s.at(-1),o=s.at(-2)?.[1],bp=o==null?null:Math.round((v-o)*100);ek(a,"%"+n(v),(bp==null?"":(bp<0?"−":"+")+Math.abs(bp)+" bp · ")+gk(g)+" kapanışı")}}
+    const p=V.ppk?.son_karar;if(p)ek("Politika faizi","%"+n(p.politika_faizi,1),"PPK "+gk(p.tarih));
+    const f=V.akm?.ozet?.reel_faiz?.fonlama_maliyeti;if(f)ek("Fonlama maliyeti","%"+n(f.deger,1),e(f.tarih.slice(0,5).replace("-",".")));
+    const y=V.akm?.ozet?.yabanci_hisse?.son_hafta;if(y)ek("Yabancı hisse, hafta",`<span class="${rk(y.deger)}">${y.deger<0?"−":"+"}${n(Math.abs(y.deger),0)} mn $</span>`,e(y.tarih.slice(0,5).replace("-","."))+" haftası");
+    $("pg").innerHTML=h.join("");$("pzn").textContent="Her değerin altında kendi tarihi yazar"});
+  const F=Object.fromEntries((V.fiy?.veriler||[]).map(v=>[v.sembol,v.son_fiyat]));
+  guv("mp",()=>{const s=V.mp;if(!s?.seyir){$("mp").innerHTML='<p>Alış bugünün (23.12) kapanışıyla yapılır; ilk kayıt akşam 20:36 civarında oluşur.</p><p class="m">SAHOL, BIMAS, RGYAS, TUPRS, VAKBN, AYGAZ, CCOLA, TOASO, DOHOL, KRDMD</p>';return}
+    const t=s.seyir.at(-1);$("mp").innerHTML=`<div class="big ${rk(t.getiri_pct)}">${yz(t.getiri_pct)}</div><div class="m">${n(t.toplam,0)} TL · ${gk(s.son_gun)} kapanışı · BIST 100 sepeti ${yz(t.sepet_pct)} · hedef ${yz(t.hedef_pct)}</div><table><tr><th>Hisse</th><th class="r">Alış</th><th class="r">Son</th><th class="r">Getiri</th></tr>${[...s.hisseler].sort((a,b)=>b.getiri_pct-a.getiri_pct).map(h=>`<tr><td>${e(h.kod)}</td><td class="r">${n(h.alis)}</td><td class="r">${n(h.son)}</td><td class="r ${rk(h.getiri_pct)}">${yz(h.getiri_pct)}</td></tr>`).join("")}</table>`});
+  guv("gd",()=>{const s=V.gd,t=s.deger.at(-1);$("gd").innerHTML=`<div class="big ${rk(t.getiri_pct)}">${yz(t.getiri_pct)}</div><div class="m">${n(t.ozsermaye,0)} TL · ${gk(t.gun)} kapanışı · nakit faizi ${n(t.faiz_tl,0)} TL dahil</div><table><tr><th>Hisse</th><th class="r">Alış</th><th class="r">Son</th><th class="r">Getiri</th></tr>${Object.entries(s.pozisyonlar).map(([k,p])=>{const f=F[k]??p.son_fiyat,g=(f/p.giris_fiyat-1)*100;return `<tr><td>${e(k)}${F[k]==null?' <small>('+gk(t.gun)+')</small>':""}</td><td class="r">${n(p.giris_fiyat)}</td><td class="r">${n(f)}</td><td class="r ${rk(g)}">${yz(g)}</td></tr>`}).join("")||'<tr><td colspan="4">Açık pozisyon yok</td></tr>'}</table><p class="m">CLAUDE defteri ayrı <a href="https://claude.ai/artifact/KaojsRYGwoTg7VCp9hpAvz">tabloda</a> tutulur.</p>`});
+  guv("ad",()=>{const a=V.anl.adaylar||[];$("adn").textContent="Kanıt yok; inceleme sırasıdır"+(a[0]?" · "+gk(a[0].aday_gunu)+" kararı":"");
+    $("ad").innerHTML=`<table><tr><th>Hisse</th><th>Durum</th><th class="r">Bugün</th></tr>${a.map(h=>`<tr><td>${e(h.kod)}</td><td>${h.durum==="ARASTIR"?"Araştır":"İzle"}</td><td class="r ${rk(h.gun_ici_pct)}">${yz(h.gun_ici_pct)}</td></tr>`).join("")}</table>`});
+  guv("al",()=>{const AD={ACIL_CIK:"Acil çık",IC_STOP:"İç stop",POZ_AZALT:"Pozisyon azalt",STOP_KIRILDI:"Stop kırıldı",P4_HAZIRLIK:"Hazırlık",P3_HACIM_BEKLE:"Hacim bekle",P3_RADAR:"Radar",P3_SKOR_AL:"Skor al",P2_ADAY:"Aday",P2_DIP_DONUS:"Dip dönüş",P2_ERKEN_AL:"Erken al",P1_AL:"Al",P1_KALITELI_AL:"Kaliteli al",TASIMA:"Taşıma",EKLEME_ADAYI:"Ekleme adayı",SEKTOR_ROTASYONU:"Sektör rotasyonu",KAR_KORU:"Kâr koru"},RI=["ACIL_CIK","IC_STOP","POZ_AZALT","STOP_KIRILDI"];
+    const T=V.alr.sinyal_gecmisi.filter(s=>s.sinyal!=="GUNLUK_OZET"&&s.sinyal!=="SEKTOR_ROTASYONU"),g=T.length?gunTR(utc(T[0].zaman_utc)):null,L=T.filter(s=>gunTR(utc(s.zaman_utc))===g);
+    $("aln").textContent=g?`${gk(g)}: ${L.length} alarm, en yeni ${Math.min(12,L.length)} tanesi · işlem sinyali değildir`:"Alarm yok";
+    $("al").innerHTML=`<table><tr><th>Saat</th><th>Hisse</th><th>Alarm</th><th class="r">Fiyat</th></tr>${L.slice(0,12).map(s=>`<tr><td>${zt(utc(s.zaman_utc),{hour:"2-digit",minute:"2-digit"})}</td><td>${e(s.sembol)}</td><td class="${RI.includes(s.sinyal)?"dn":""}">${e(AD[s.sinyal]||s.sinyal)}</td><td class="r">${n(+s.fiyat)}</td></tr>`).join("")}</table>`});
+  guv("an",()=>{const L=V.ana.kayitlar_7gun.filter(k=>k.hedef_tl&&k.revizyon_etkin?.degisim_yuzde&&Math.abs(k.revizyon_etkin.degisim_yuzde)<=40&&k.semboller?.length).sort((a,b)=>b.tarih.localeCompare(a.tarih)||(b.takip_setinde-a.takip_setinde)||Math.abs(b.revizyon_etkin.degisim_yuzde)-Math.abs(a.revizyon_etkin.degisim_yuzde));
+    const y=L.filter(k=>k.revizyon_etkin.degisim_yuzde>0).length;$("ann").textContent=`Son 7 günde ${y} yükseltme, ${L.length-y} düşürme · %40’ı aşanlar şüpheli olduğu için hariç`;
+    $("an").innerHTML=`<table><tr><th>Hisse</th><th>Kurum</th><th class="r">Hedef</th><th class="r">Değişim</th></tr>${L.slice(0,12).map(k=>`<tr><td>${e(k.semboller[0])}<br><small>${gk(k.tarih)}</small></td><td>${e(k.kurum)}</td><td class="r">${n(k.hedef_tl)}</td><td class="r ${rk(k.revizyon_etkin.degisim_yuzde)}">${yz(k.revizyon_etkin.degisim_yuzde,1)}</td></tr>`).join("")}</table>`});
+  guv("tk",()=>{const b=gunTR(new Date()),L=(V.tui.olaylar||[]).map(o=>({t:o.tarih,s:o.saat,a:o.ad,k:o.kurum})).filter(o=>o.t>=b&&!/\(\d{2}-\d{2}-\d{4}\)|Fonksiyon ve Sahiplik/.test(o.a)).sort((a,c)=>(a.t+(a.s||"99")).localeCompare(c.t+(c.s||"99")));
+    const gun=[...new Set(L.map(o=>o.t))].slice(0,4),M=L.filter(o=>gun.includes(o.t));const pk=(V.mtk?.tcmb_ppk_karar||[]).filter(g=>g>=b).sort()[0];$("tkn").textContent="Ulusal Veri Yayımlama Takvimi, sıradaki "+gun.length+" yayın günü; günlük rutin yayınlar hariç"+(pk?" · sıradaki PPK "+gk(pk)+"."+pk.slice(0,4):"");
+    $("tk").innerHTML=M.length?`<table><tr><th>Gün</th><th>Yayın</th></tr>${M.slice(0,14).map(o=>`<tr><td style="white-space:nowrap">${gk(o.t)}<br><small>${e(o.s||"")}</small></td><td>${e(o.a)} <small>${e(o.k)}</small></td></tr>`).join("")}</table>`:"<p>Kayıtlı yayın yok.</p>"});
+}
+$("yenile").addEventListener("click",cek);ciz();cek();setInterval(()=>{if(!document.hidden)cek()},3e5);
+}
+</script>
+</body>
+</html>
